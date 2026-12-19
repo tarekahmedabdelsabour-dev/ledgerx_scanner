@@ -1,6 +1,6 @@
 # Scanner (ledgerx_scanner) - design
 
-Status: waiting for the owner's approval. Nothing is built yet.
+Status: approved by the owner on 2026-12-19, with three additions (below). Being built.
 
 ## Intent and why
 The owner showed a mobile "barcode scanner" home screen from another ERP (scan a product to see it, scan
@@ -28,10 +28,32 @@ own scanning lives inside each form on the desktop, with no single scanner scree
 6. Handler registry (hook `ledgerx_scan_handlers`) so any LedgerX module can recognise its own codes later.
 
 ## Non-goals
+- Cold start with no network at all (see Offline below).
 - No serial or batch numbered items in operations or counts in this release: the scan says plainly
   "this item needs serial/batch numbers - use the ERPNext form". They can still be looked up.
-- No prices shown, no label printing (the core app already prints labels), no offline mode, no picking waves,
-  no GPS, no submit from the scanner, no built-in handlers for laundry/trade/etc. (the registry is the way in).
+- No prices shown, no picking waves, no GPS, no submit from the scanner.
+
+## Additions the owner approved
+1. **Ready handlers for Laundry and Trade**, living in those two apps (one hook line + one small file each), read-only:
+   Laundry recognises a piece tag (`LO-2026-00001-01`) and shows order, customer, service, stage and a link to the
+   order; Trade recognises a shipment name, a Bill of Lading / Air Waybill number or a container number and shows the
+   shipment, its status and a link. Moving a piece between stages stays on the laundry screen ("Scan a Tag").
+2. **Label printing**: the item result has a "Print label" button that opens the core app's `/item-labels` page for
+   that item (`items=<code>&copies=<n>&price=0`). Nothing is rebuilt.
+3. **Offline work** (what the web allows, said plainly): once the page is open, the user can press "Prepare for
+   offline" while connected, which downloads a compact index of items (code, name, unit, barcodes, serial/batch flag)
+   and warehouses to the device (IndexedDB). If the signal drops: scans resolve from that index (no stock levels, no
+   handlers), lines of the open operation or count are kept on the device and marked "not synced", and they are
+   pushed to the server session automatically when the connection returns. Creating the draft needs a connection.
+   Not possible with plain web pages: opening the scanner for the first time with no network (needs a service worker
+   with root scope, which Frappe's static files cannot be given). The guide tells users to open the page before
+   going to a dead spot.
+
+## Offline sync rules (so a retry can never double a quantity)
+The device sends the whole line list ("snapshot") with a revision number that only goes up on that device. The server
+keeps the highest revision and ignores an older one. Lines are a quantity per item, never a list of scan events, so
+sending the same snapshot twice changes nothing. If the server holds a newer revision from another device and this
+device has unsynced changes, the user chooses: use the server's copy, or keep this device's copy.
 
 ## Anti-goals (a failure even if it "works")
 - A scan that silently creates or changes stock wrongly (wrong warehouse, doubled lines, zeroing uncounted items).
