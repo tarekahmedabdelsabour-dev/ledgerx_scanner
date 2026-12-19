@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "creation": "2026-12-19 19:32:14.481237",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "camera_enabled",
+  "sound_enabled",
+  "documents_section",
+  "openable_documents",
+  "documents_seeded"
+ ],
+ "fields": [
+  {
+   "fieldname": "camera_enabled",
+   "fieldtype": "Check",
+   "label": "Show the Camera Button",
+   "default": "1",
+   "description": "The camera only opens on a secure connection (https) or on localhost."
+  },
+  {
+   "fieldname": "sound_enabled",
+   "fieldtype": "Check",
+   "label": "Beep After a Scan",
+   "default": "1"
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "openable_documents",
+   "fieldtype": "Table",
+   "label": "Documents a Scan Can Open",
+   "options": "Scanner Openable Document",
+   "description": "A scanned document name that belongs to one of these types shows its status and a link."
+  },
+  {
+   "fieldname": "documents_seeded",
+   "fieldtype": "Check",
+   "label": "Documents List Was Filled",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-19 19:32:14.481237",
+ "modified_by": "Administrator",
+ "module": "Scanner",
+ "name": "Scanner Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Scanner User"
+  },
+  {
+   "read": 1,
+   "role": "Stock User"
+  },
+  {
+   "read": 1,
+   "role": "Stock Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "icon": "fa fa-cog",
+ "issingle": 1,
+ "track_changes": 1
+}

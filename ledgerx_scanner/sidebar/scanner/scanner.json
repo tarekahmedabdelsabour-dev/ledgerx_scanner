@@ -1,0 +1,59 @@
+{
+ "app": "ledgerx_scanner",
+ "doctype": "Sidebar",
+ "header_icon": "scan-barcode",
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "doctype": "Sidebar Item",
+   "icon": "house",
+   "idx": 1,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Home",
+   "link_to": "Scanner",
+   "link_type": "Workspace",
+   "parentfield": "items",
+   "parenttype": "Sidebar",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "doctype": "Sidebar Item",
+   "icon": "scan-barcode",
+   "idx": 2,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "LedgerX Scan Session",
+   "link_to": "LedgerX Scan Session",
+   "link_type": "DocType",
+   "parentfield": "items",
+   "parenttype": "Sidebar",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "doctype": "Sidebar Item",
+   "icon": "settings",
+   "idx": 3,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Scanner Settings",
+   "link_to": "Scanner Settings",
+   "link_type": "DocType",
+   "parentfield": "items",
+   "parenttype": "Sidebar",
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "module": "Scanner",
+ "name": "Scanner",
+ "standard": 1,
+ "title": "Scanner"
+}

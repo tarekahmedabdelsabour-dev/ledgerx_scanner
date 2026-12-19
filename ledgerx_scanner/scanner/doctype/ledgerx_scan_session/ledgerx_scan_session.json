@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "creation": "2026-12-19 19:32:14.481237",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "kind",
+  "status",
+  "column_break_1",
+  "source_warehouse",
+  "target_warehouse",
+  "lines_section",
+  "lines",
+  "result_section",
+  "created_doctype",
+  "created_name",
+  "finished_on",
+  "rev"
+ ],
+ "fields": [
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Operation",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Receive\nIssue\nTransfer\nCount"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "read_only": 1,
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Open\nDone\nCancelled",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "From Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "To Warehouse",
+   "options": "Warehouse",
+   "description": "For a count: the warehouse being counted."
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Counted Items",
+   "options": "LedgerX Scan Line"
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "created_doctype",
+   "fieldtype": "Data",
+   "label": "Created Document Type",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "created_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Created Document",
+   "options": "created_doctype",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "finished_on",
+   "fieldtype": "Datetime",
+   "label": "Finished On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "rev",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Goes up on every save from a device. An older save never replaces a newer one."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-19 19:32:14.481237",
+ "modified_by": "Administrator",
+ "module": "Scanner",
+ "name": "LedgerX Scan Session",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "if_owner": 1,
+   "read": 1,
+   "role": "Scanner User",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:SCN-{YYYY}-{#####}",
+ "search_fields": "kind,status",
+ "icon": "fa fa-barcode",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 0
+}

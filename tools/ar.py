@@ -1,0 +1,16 @@
+AR = {
+	"Scanner": "الماسح", "Open Scanner": "افتح الماسح", "Open Scan Sessions": "جلسات مسح مفتوحة", "Finished Scan Sessions": "جلسات مسح منتهية",
+	"Scan Sessions by Operation": "جلسات المسح حسب العملية", "Scan Sessions per Day": "جلسات المسح يوميًا",
+	"LedgerX Scan Line": "بند مسح", "LedgerX Scan Session": "جلسة مسح", "Scanner Openable Document": "مستند يفتحه المسح",
+	"Scanner Settings": "إعدادات الماسح", "Item": "الصنف", "Item Name": "اسم الصنف", "Unit": "الوحدة", "Quantity": "الكمية",
+	"Operation": "العملية", "Status": "الحالة", "From Warehouse": "من مخزن", "To Warehouse": "إلى مخزن",
+	"For a count: the warehouse being counted.": "في التعداد: المخزن الذي يجري جرده.",
+	"Lines": "البنود", "Counted Items": "الأصناف الممسوحة", "Result": "النتيجة", "Created Document Type": "نوع المستند الناتج",
+	"Created Document": "المستند الناتج", "Finished On": "انتهت في", "Revision": "رقم النسخة",
+	"Goes up on every save from a device. An older save never replaces a newer one.": "يزيد مع كل حفظ من الجهاز. النسخة الأقدم لا تحل محل الأحدث.",
+	"Document Type": "نوع المستند", "Show the Camera Button": "إظهار زر الكاميرا",
+	"The camera only opens on a secure connection (https) or on localhost.": "الكاميرا لا تفتح إلا على اتصال آمن (https) أو على localhost.",
+	"Beep After a Scan": "صوت بعد كل مسح", "Documents": "المستندات", "Documents a Scan Can Open": "مستندات يفتحها المسح",
+	"A scanned document name that belongs to one of these types shows its status and a link.": "اسم مستند ممسوح من هذه الأنواع يعرض حالته ورابطاً لفتحه.",
+	"Documents List Was Filled": "تم ملء قائمة المستندات", "Receive": "استلام", "Issue": "صرف", "Transfer": "نقل", "Count": "تعداد", "Open": "مفتوحة", "Done": "منتهية", "Cancelled": "ملغاة",
+}
