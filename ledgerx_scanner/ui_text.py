@@ -62,6 +62,7 @@ TEXT = {
 	"added": "Added: {0}",
 	"wh_set": "Warehouse set: {0}",
 	"restored": "Your unfinished work was restored",
+	"gone": "This work was already finished or cancelled on another device, so it was cleared here",
 }
 
 

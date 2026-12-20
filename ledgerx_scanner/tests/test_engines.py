@@ -135,19 +135,39 @@ def test_merge_lines_adds_duplicates_and_keeps_order():
 	assert out == [L("B", 4), L("A", 2)]
 
 
-def test_snapshot_rule_is_idempotent_and_never_goes_back():
-	assert session.accept(3, 4) == "apply"
-	assert session.accept(3, 3) == "same"      # a retry of the same snapshot changes nothing
-	assert session.accept(3, 2) == "stale"
-	assert session.accept(0, 1) == "apply"
-	assert session.accept(0, 0) == "same"
-	assert session.accept(0, "x") == "stale"
+def test_accept_is_compare_and_swap():
+	assert session.accept(False, 0, 0, False) == "apply"       # first save of a new session
+	assert session.accept(False, 0, 4, False) == "gone"        # the device's session was finished or cancelled elsewhere
+	assert session.accept(True, 3, 3, False) == "apply"        # based on exactly what the server has
+	assert session.accept(True, 3, 2, False) == "stale"        # someone saved in between
+	assert session.accept(True, 3, 5, False) == "stale"        # a higher number proves nothing
+	assert session.accept(True, 3, 0, False) == "stale"        # a device that never saw the open session must not overwrite it
+	assert session.accept(True, 4, 3, True) == "same"          # a retry whose first try already landed
+	for bad in (None, "x", -1, True, 1.5):
+		assert session.accept(True, 3, bad, False) == "bad"
+		assert session.accept(False, 0, bad, False) == "bad"
+
+
+def test_fingerprint_ignores_order_and_empty_spellings():
+	a = session.fingerprint("W1", "", [L("A", 1), L("B", 2)])
+	assert a == session.fingerprint("W1", None, [L("B", 2), L("A", 1.0)])
+	assert a != session.fingerprint("W1", "", [L("A", 1), L("B", 3)])
+	assert a != session.fingerprint("W2", "", [L("A", 1), L("B", 2)])
+	assert a != session.fingerprint("W1", "", [L("A", 1)])
+
+
+def test_quantities_must_be_real_numbers_in_range():
+	ok = session.quantities_ok
+	assert ok([{"item_code": "A", "qty": 0}, {"item_code": "B", "qty": 2.5}])
+	assert ok([])
+	for bad in (float("nan"), float("inf"), -1, 1e12, "5", None, True):
+		assert not ok([{"item_code": "A", "qty": bad}])
 
 
 def test_blocked_items_are_serial_batch_switched_off_or_unknown():
 	flags = {"A": {"serial": False, "batch": False}, "S": {"serial": True, "batch": False}, "B": {"serial": False, "batch": True},
 		"D": {"serial": False, "batch": False, "disabled": True}}
-	assert session.blocked([L("A", 1), L("S", 1), L("B", 1), L("D", 1), L("Z", 1)], flags) == {"serial_batch": ["S", "B", "D"], "unknown": ["Z"]}
+	assert session.blocked([L("A", 1), L("S", 1), L("B", 1), L("D", 1), L("Z", 1)], flags) == {"serial_batch": ["S", "B"], "disabled": ["D"], "unknown": ["Z"]}
 
 
 # ----------------------------------------------------------------------------- session: the drafts

@@ -52,3 +52,7 @@ AR.update({
 	"These items need serial or batch numbers: use the ERPNext form": "هذه الأصناف تحتاج أرقاماً تسلسلية أو تشغيلات: استخدم نموذج ERPNext",
 	"These items were not found": "لم يتم العثور على هذه الأصناف",
 })
+
+AR.update({"This work was already finished or cancelled on another device, so it was cleared here": "هذا العمل انتهى أو أُلغي على جهاز آخر، لذلك تم مسحه من هنا"})
+
+AR.update({"These items are switched off": "هذه الأصناف معطّلة"})

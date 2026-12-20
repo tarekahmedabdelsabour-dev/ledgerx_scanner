@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-20 07:07:12.365666",
+ "creation": "2026-12-20 12:31:22.544349",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -45,7 +45,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-20 07:07:12.365666",
+ "modified": "2026-12-20 12:31:22.544349",
  "modified_by": "Administrator",
  "module": "Scanner",
  "name": "Scanner Settings",

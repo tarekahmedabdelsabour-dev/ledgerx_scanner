@@ -23,11 +23,12 @@ def get_context(context):
 		frappe.local.flags.redirect_location = "/login?redirect-to=/scanner"
 		raise frappe.Redirect
 	allowed = bool(set(frappe.get_roles()) & ALLOWED_ROLES)
-	settings = {"camera": 1, "sound": 1}
+	settings = {"camera": 1, "sound": 1, "labels": 0}
 	if allowed:
 		settings = {
 			"camera": int(frappe.db.get_single_value("Scanner Settings", "camera_enabled") or 0),
 			"sound": int(frappe.db.get_single_value("Scanner Settings", "sound_enabled") or 0),
+			"labels": int("ledgerx" in frappe.get_installed_apps()),   # the label page belongs to the core app
 		}
 	lang = (frappe.local.lang or "en")[:2]
 	context.allowed = allowed

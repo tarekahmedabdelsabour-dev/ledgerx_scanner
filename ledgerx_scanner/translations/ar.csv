@@ -92,6 +92,7 @@ The camera only opens on a secure connection (https) or on localhost.,الكام
 The camera permission was refused,تم رفض إذن الكاميرا
 The two warehouses must be different,يجب أن يختلف المخزنان
 The warehouses belong to different companies,المخزنان تابعان لشركتين مختلفتين
+These items are switched off,هذه الأصناف معطّلة
 These items need serial or batch numbers: use the ERPNext form,هذه الأصناف تحتاج أرقاماً تسلسلية أو تشغيلات: استخدم نموذج ERPNext
 These items were not found,لم يتم العثور على هذه الأصناف
 This code is not on this device. Update the data while connected.,هذا الكود غير موجود على الجهاز. حدّث البيانات وأنت متصل.
@@ -99,6 +100,7 @@ This is a group warehouse: choose one that holds stock,هذا مخزن مجمّ�
 This item is switched off,هذا الصنف معطّل
 This item needs serial or batch numbers: use the ERPNext form,هذا الصنف يحتاج أرقاماً تسلسلية أو تشغيلات: استخدم نموذج ERPNext
 This session is already finished,هذه الجلسة انتهت بالفعل
+"This work was already finished or cancelled on another device, so it was cleared here",هذا العمل انتهى أو أُلغي على جهاز آخر، لذلك تم مسحه من هنا
 This work was changed on another device,تم تغيير هذا العمل على جهاز آخر
 To Warehouse,إلى مخزن
 Too many items in one session,أصناف كثيرة في جلسة واحدة

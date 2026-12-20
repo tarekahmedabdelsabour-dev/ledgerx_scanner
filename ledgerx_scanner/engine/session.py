@@ -16,6 +16,7 @@ PROBLEM_TEXT = {
 	"too_many": "Too many items in one session",
 	"blocked": "These items need serial or batch numbers: use the ERPNext form",
 	"unknown_item": "These items were not found",
+	"disabled": "These items are switched off",
 }
 
 
@@ -71,27 +72,52 @@ def _tidy(x):
 	return int(x) if float(x).is_integer() else x
 
 
-def accept(server_rev, incoming_rev):
-	"""apply: newer snapshot. same: a retry of the one already stored. stale: an older one, ignored."""
-	if isinstance(incoming_rev, bool) or not isinstance(incoming_rev, int):
-		return "stale"
-	server_rev = server_rev or 0
-	if incoming_rev > server_rev:
+def _int(x):
+	return isinstance(x, int) and not isinstance(x, bool) and x >= 0
+
+
+def accept(exists, server_rev, base, same_content):
+	"""Compare-and-swap. `base` is the server revision the device's copy was built from (0 = it never had one).
+	apply: the device's copy is based on exactly what the server has (or there is no session and the device never had one).
+	gone: there is no open session but the device built on one: it was finished or cancelled elsewhere.
+	same: the server moved on but already holds exactly this content: a retry whose first try landed.
+	stale: the server has something the device has not seen. bad: `base` is not a number."""
+	if not _int(base):
+		return "bad"
+	if not exists:
+		return "apply" if base == 0 else "gone"
+	if base == (server_rev or 0) and base > 0:
 		return "apply"
-	return "same" if incoming_rev == server_rev else "stale"
+	return "same" if same_content else "stale"
+
+
+def fingerprint(source, target, lines):
+	"""A stable summary of a session's content, so a retry can be told from a real change."""
+	rows = sorted((str(r["item_code"]), float(r["qty"])) for r in lines)
+	return repr((source or "", target or "", rows))
+
+
+def quantities_ok(lines):
+	for r in lines:
+		q = r.get("qty") if isinstance(r, dict) else None
+		if isinstance(q, bool) or not isinstance(q, (int, float)) or not math.isfinite(q) or q < 0 or q > MAX_QTY:
+			return False
+	return True
 
 
 def blocked(lines, flags):
 	"""Items that cannot go into a draft here: serial or batch numbered ones, switched-off ones, and ones that were not found."""
-	serial_batch, unknown = [], []
+	serial_batch, disabled, unknown = [], [], []
 	for row in lines:
 		code = row["item_code"]
 		info = flags.get(code)
 		if info is None:
 			unknown.append(code)
-		elif info.get("serial") or info.get("batch") or info.get("disabled"):
+		elif info.get("disabled"):
+			disabled.append(code)
+		elif info.get("serial") or info.get("batch"):
 			serial_batch.append(code)
-	return {"serial_batch": serial_batch, "unknown": unknown}
+	return {"serial_batch": serial_batch, "disabled": disabled, "unknown": unknown}
 
 
 def stock_entry_payload(kind, source, target, lines, rates=None):

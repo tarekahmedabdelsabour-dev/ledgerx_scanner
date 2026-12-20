@@ -70,7 +70,7 @@ PERMS = {
 	# the settings: everyone who scans reads them, the administrator changes them
 	"settings": [("System Manager", "r_w"), ("Scanner User", "r"), ("Stock User", "r"), ("Stock Manager", "r")],
 	# a work-in-progress belongs to the person who started it
-	"session": [("System Manager", "cr_w_d_exp_rep_prt"), ("Scanner User", "r_w_cr_own"), ("Stock Manager", "r_rep")],
+	"session": [("System Manager", "cr_w_d_exp_rep_prt"), ("Scanner User", "r_w_cr_own"), ("Stock User", "r_w_cr_own"), ("Stock Manager", "r_w_cr_own_rep")],
 	"child": [],
 }
 

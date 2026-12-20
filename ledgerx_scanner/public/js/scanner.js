@@ -110,11 +110,14 @@
 			});
 		}, function (err) {
 			clearTimeout(timer);
-			setOnline(false);
+			// a slow answer (timeout) while the browser says it is online is not "offline": the next call may work
+			var slow = err && err.name === "AbortError" && navigator.onLine !== false;
+			if (!slow) setOnline(false);
 			var e = new Error("offline"); e.offline = true; e.cause = err; throw e;
 		});
 	}
 	function setOnline(v) { if (ui.online !== v) { ui.online = v; render(); if (v) syncAll(); } }
+	setInterval(function () { if (!ui.online && navigator.onLine !== false) api("ping").catch(function () { /* still offline */ }); }, 8000);
 	window.addEventListener("online", function () { setOnline(true); });
 	window.addEventListener("offline", function () { setOnline(false); });
 
@@ -144,16 +147,28 @@
 		clearTimeout(timers[kind]);
 		timers[kind] = setTimeout(function () { push(kind); }, SYNC_DELAY);
 	}
+	var inflight = {}, again = {};
+	function conflictOpen(kind) { return ui.conflict && ui.conflict.kind === kind; }
 	function push(kind) {
+		if (inflight[kind]) { again[kind] = true; return inflight[kind]; }   // one push at a time per operation; the latest copy goes next
 		var s = work[kind];
-		if (!s || !C.isDirty(s) || !ui.online) return Promise.resolve();
+		if (!s || !C.isDirty(s) || !ui.online || conflictOpen(kind)) return Promise.resolve();
 		var snap = C.snapshot(s);
-		return api("save_session", { snapshot: snap }, true).then(function (res) {
+		var p = api("save_session", { snapshot: snap }, true).then(function (res) {
+			if (work[kind] !== s) return;                                      // discarded or replaced while we waited
 			if (res.status === "stale") { ui.conflict = { kind: kind, server: res.server }; render(); return; }
-			C.markSynced(s, snap.rev);
+			if (res.status === "gone") {                                       // finished or cancelled on another device
+				work[kind] = C.newState(kind); store.del("work:" + kind); say(T.gone, true); render(); return;
+			}
+			C.markSynced(s, snap.rev, res.rev);
 			persist(kind);
 			render();
-		}).catch(function (e) { if (!e.offline) say(e.message, true); });
+		}).catch(function (e) { if (!e.offline) say(e.message, true); }).then(function () {
+			inflight[kind] = null;
+			if (again[kind]) { again[kind] = false; return push(kind); }
+		});
+		inflight[kind] = p;
+		return p;
 	}
 	function syncAll() { KINDS.concat(["Count"]).forEach(function (k) { if (work[k]) push(k); }); }
 
@@ -167,6 +182,7 @@
 				var r = C.reconcile(work[kind], server);
 				if (r.action === "adopt") { work[kind] = r.state; persist(kind); if (r.state.lines.length) say(T.restored); }
 				else if (r.action === "conflict") ui.conflict = { kind: kind, server: server };
+				else if (r.action === "gone") { work[kind] = C.newState(kind); store.del("work:" + kind); say(T.gone, true); }
 				else if (r.action === "push") push(kind);
 				render();
 			}).catch(function () { /* the device copy is still usable */ });
@@ -252,6 +268,7 @@
 			if (C.isDirty(s)) throw new Error(T.error_generic);
 			return api("get_session", { kind: kind });
 		}).then(function (server) {
+			if (!server) throw new Error(T.gone);
 			return api("finish_session", { name: server.name }, true);
 		}).then(function (res) {
 			ui.busy = false; ui.drafted = res; work[kind] = C.newState(kind); store.del("work:" + kind); beep(); render();
@@ -267,6 +284,7 @@
 	function logout() {
 		if (unsyncedCount() && !window.confirm(T.logout_unsynced)) return;
 		var go = function () { window.location.href = "/login"; };
+		try { store.del("index"); } catch (e) { /* nothing stored */ }
 		fetch("/api/method/logout", { method: "POST", credentials: "same-origin", headers: { "X-Frappe-CSRF-Token": csrf() } }).then(go, go);
 	}
 	function resolveConflict(choice) {
@@ -304,7 +322,7 @@
 		if (!r) return null;
 		var rows = (r.lines || []).map(function (l) { return el("li", {}, [l.label ? el("span", { text: l.label }) : null, el("b", { text: l.value })]); });
 		var acts = [];
-		if (r.item) acts.push(el("a", { "class": "lxs-btn lxs-secondary", target: "_blank", rel: "noopener",
+		if (r.item && boot.settings.labels) acts.push(el("a", { "class": "lxs-btn lxs-secondary", target: "_blank", rel: "noopener",
 			href: "/item-labels?items=" + encodeURIComponent(r.item.item_code) + "&copies=1&price=0", text: T.print_label }));
 		if (r.open && ui.online) acts.push(el("a", { "class": "lxs-btn lxs-secondary", href: deskLink(r.open.doctype, r.open.name), target: "_blank", rel: "noopener", text: T.open_in_erp }));
 		return el("section", { "class": "lxs-card" }, [el("h2", { text: r.title }), el("ul", { "class": "lxs-lines" }, rows), acts.length ? el("div", { "class": "lxs-actions" }, acts) : null]);
