@@ -82,14 +82,14 @@ def accept(server_rev, incoming_rev):
 
 
 def blocked(lines, flags):
-	"""Items that cannot go into a draft here: serial or batch numbered ones, and ones that were not found."""
+	"""Items that cannot go into a draft here: serial or batch numbered ones, switched-off ones, and ones that were not found."""
 	serial_batch, unknown = [], []
 	for row in lines:
 		code = row["item_code"]
 		info = flags.get(code)
 		if info is None:
 			unknown.append(code)
-		elif info.get("serial") or info.get("batch"):
+		elif info.get("serial") or info.get("batch") or info.get("disabled"):
 			serial_batch.append(code)
 	return {"serial_batch": serial_batch, "unknown": unknown}
 

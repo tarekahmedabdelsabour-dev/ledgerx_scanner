@@ -1,0 +1,15 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/assets/ledgerx_scanner/css/scanner.css?v={{ version }}">
+<div id="lxs" dir="{{ direction }}" class="lxs">
+	{% if not allowed %}
+	<p class="lxs-note">{{ _("Your account cannot use the scanner. Ask the administrator for the Scanner User role.") }}</p>
+	{% endif %}
+</div>
+{% if allowed %}
+<script id="lxs-boot" type="application/json">{{ boot_json | safe }}</script>
+<script src="/assets/ledgerx_scanner/js/scanner_core.js?v={{ version }}"></script>
+<script src="/assets/ledgerx_scanner/js/scanner.js?v={{ version }}"></script>
+{% endif %}
+{% endblock %}

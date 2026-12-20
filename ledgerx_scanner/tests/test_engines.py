@@ -144,9 +144,10 @@ def test_snapshot_rule_is_idempotent_and_never_goes_back():
 	assert session.accept(0, "x") == "stale"
 
 
-def test_blocked_items_are_serial_batch_or_unknown():
-	flags = {"A": {"serial": False, "batch": False}, "S": {"serial": True, "batch": False}, "B": {"serial": False, "batch": True}}
-	assert session.blocked([L("A", 1), L("S", 1), L("B", 1), L("Z", 1)], flags) == {"serial_batch": ["S", "B"], "unknown": ["Z"]}
+def test_blocked_items_are_serial_batch_switched_off_or_unknown():
+	flags = {"A": {"serial": False, "batch": False}, "S": {"serial": True, "batch": False}, "B": {"serial": False, "batch": True},
+		"D": {"serial": False, "batch": False, "disabled": True}}
+	assert session.blocked([L("A", 1), L("S", 1), L("B", 1), L("D", 1), L("Z", 1)], flags) == {"serial_batch": ["S", "B", "D"], "unknown": ["Z"]}
 
 
 # ----------------------------------------------------------------------------- session: the drafts
