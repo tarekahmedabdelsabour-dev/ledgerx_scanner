@@ -164,6 +164,8 @@ def strings_of(doc):
 
 
 def main():
+	os.makedirs(MODULE_DIR, exist_ok=True)
+	write_stub(os.path.join(MODULE_DIR, "__init__.py"), "")  # a module folder must be a real package
 	all_strings = set()
 	names = []
 	for d in spec.DOCTYPES:

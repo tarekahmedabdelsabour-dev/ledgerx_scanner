@@ -112,3 +112,14 @@ def test_every_role_the_page_lets_in_can_save_its_own_session():
 	for role in ("Scanner User", "Stock User", "Stock Manager"):
 		p = by_role[role]
 		assert p.get("create") and p.get("write") and p.get("read") and p.get("if_owner"), role
+
+
+def test_every_module_folder_is_a_real_package():
+	"""Frappe imports `<app>.<module_folder>` and reads its __file__ while syncing; a folder
+	without __init__.py is a namespace package whose __file__ is None, and install-app dies
+	with `expected str, bytes or os.PathLike object, not NoneType`."""
+	modules = [m.strip() for m in _src("modules.txt").splitlines() if m.strip()]
+	assert modules
+	for m in modules:
+		folder = m.lower().replace(" ", "_")
+		assert os.path.isfile(os.path.join(PKG, folder, "__init__.py")), folder
