@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class LedgerxScanSession(Document):
+class LedgerXScanSession(Document):
 	pass

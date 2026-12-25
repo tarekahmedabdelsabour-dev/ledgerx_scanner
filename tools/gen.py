@@ -34,7 +34,7 @@ def scrub(name):
 
 
 def classname(name):
-	return "".join(p.capitalize() if not p.isupper() else p for p in re.split(r"[\s\-]+", name))
+	return name.replace(" ", "").replace("-", "")  # Frappe looks the class up by exactly this
 
 
 def build_fields(items):
