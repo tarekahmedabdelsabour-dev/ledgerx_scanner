@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg id="ledgerx-scanner-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
-	<style>.lx-l{fill:var(--duotone-light,#cbd5e1);stroke:none}.lx-d{fill:none;stroke:var(--duotone-dark,#475569);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
+	<style>.lx-l{fill:var(--duotone-light,#ddcfdb);stroke:none}.lx-d{fill:none;stroke:var(--duotone-dark,#654b63);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
 	<symbol id="icon-scan-soft" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="5" class="lx-l"/><path d="M5 8V6a1 1 0 011-1h2M16 5h2a1 1 0 011 1v2M19 16v2a1 1 0 01-1 1h-2M8 19H6a1 1 0 01-1-1v-2M8 9v6M11 9v6M14 9v6M17 9v6" class="lx-d"/></symbol>
 </svg>
